@@ -1,3 +1,4 @@
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   Compass01Icon,
@@ -75,11 +76,24 @@ function HexGlassGlyph({ icon, gradient, active = false, theme }: HexGlassGlyphP
 }
 
 export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
-  const activeId = useActiveSection(SECTION_IDS);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const sectionActiveId = useActiveSection(SECTION_IDS);
 
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const isRouteActive = (routePath: string, sectionId?: string) => {
+    if (pathname === '/' && sectionId) return sectionActiveId === sectionId;
+    return pathname === routePath;
+  };
+
+  const go = (routePath: string, sectionId?: string) => {
+    if (pathname === '/' && sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    navigate(routePath);
   };
 
   const dockItems: DockItemData[] = [
@@ -88,91 +102,91 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
         <HexGlassGlyph
           icon={Home01Icon}
           gradient="linear-gradient(135deg, #FFE047, #D99600)"
-          active={activeId === 'home'}
+          active={isRouteActive('/', 'home')}
           theme={theme}
         />
       ),
       label: 'Home',
-      active: activeId === 'home',
-      onClick: () => scrollTo('home'),
+      active: isRouteActive('/', 'home'),
+      onClick: () => go('/', 'home'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={InformationCircleIcon}
           gradient="linear-gradient(135deg, #FBBF24, #B45309)"
-          active={activeId === 'about'}
+          active={isRouteActive('/about', 'about')}
           theme={theme}
         />
       ),
       label: 'About',
-      active: activeId === 'about',
-      onClick: () => scrollTo('about'),
+      active: isRouteActive('/about', 'about'),
+      onClick: () => go('/about', 'about'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={Layers01Icon}
           gradient="linear-gradient(135deg, #52525B, #18181B)"
-          active={activeId === 'expertise'}
+          active={isRouteActive('/services', 'expertise')}
           theme={theme}
         />
       ),
-      label: 'Expertise',
-      active: activeId === 'expertise',
-      onClick: () => scrollTo('expertise'),
+      label: 'Services',
+      active: isRouteActive('/services', 'expertise'),
+      onClick: () => go('/services', 'expertise'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={Folder01Icon}
           gradient="linear-gradient(135deg, #FFD629, #EA8C00)"
-          active={activeId === 'products'}
+          active={isRouteActive('/products/quink', 'products')}
           theme={theme}
         />
       ),
-      label: 'Projects',
-      active: activeId === 'products',
-      onClick: () => scrollTo('products'),
+      label: 'Quink',
+      active: isRouteActive('/products/quink', 'products'),
+      onClick: () => go('/products/quink', 'products'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={Compass01Icon}
           gradient="linear-gradient(135deg, #F59E0B, #92400E)"
-          active={activeId === 'approach'}
+          active={isRouteActive('/blog', 'approach')}
           theme={theme}
         />
       ),
-      label: 'How We Build',
-      active: activeId === 'approach',
-      onClick: () => scrollTo('approach'),
+      label: 'Blog',
+      active: isRouteActive('/blog'),
+      onClick: () => go('/blog'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={UserGroupIcon}
           gradient="linear-gradient(135deg, #71717A, #27272A)"
-          active={activeId === 'team'}
+          active={isRouteActive('/team', 'team')}
           theme={theme}
         />
       ),
       label: 'Team',
-      active: activeId === 'team',
-      onClick: () => scrollTo('team'),
+      active: isRouteActive('/team', 'team'),
+      onClick: () => go('/team', 'team'),
     },
     {
       icon: (
         <HexGlassGlyph
           icon={Mail01Icon}
           gradient="linear-gradient(135deg, #FFE45C, #CA8A04)"
-          active={activeId === 'contact'}
+          active={isRouteActive('/contact', 'contact')}
           theme={theme}
         />
       ),
       label: 'Contact',
-      active: activeId === 'contact',
-      onClick: () => scrollTo('contact'),
+      active: isRouteActive('/contact', 'contact'),
+      onClick: () => go('/contact', 'contact'),
     },
     { separator: true },
     {
@@ -195,13 +209,9 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
   return (
     <>
       {/* Minimal floating brand corner */}
-      <a
-        href="#home"
-        onClick={(e) => {
-          e.preventDefault();
-          scrollTo('home');
-        }}
-        aria-label={`${COMPANY_INFO.name} — Back to top`}
+      <Link
+        to="/"
+        aria-label={`${COMPANY_INFO.name} — Back to home`}
         className="group fixed left-4 top-4 z-40 inline-flex items-center gap-2 rounded-lg p-1 transition-opacity hover:opacity-90 focus-visible:outline-offset-4 sm:left-8 sm:top-6 sm:gap-2.5"
       >
         <BeeconLogo
@@ -213,7 +223,7 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
         <span className="font-display text-[0.95rem] font-semibold tracking-tight text-[var(--text-primary)] drop-shadow-[0_1px_12px_rgba(0,0,0,0.2)] sm:text-[1rem]">
           {COMPANY_INFO.name}
         </span>
-      </a>
+      </Link>
 
       {/* Floating React Bits Dock with hexagonal GlassIcons */}
       <Dock

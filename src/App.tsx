@@ -1,15 +1,26 @@
+import { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
 import SoftAurora from './components/SoftAurora/SoftAurora';
 import { SiteDock } from './components/SiteDock/SiteDock';
 import { Footer } from './components/Footer/Footer';
-import { Hero } from './sections/Hero/Hero';
-import { About } from './sections/About/About';
-import { Expertise } from './sections/Expertise/Expertise';
-import { Products } from './sections/Products/Products';
-import { Process } from './sections/Process/Process';
-import { Team } from './sections/Team/Team';
-import { Contact } from './sections/Contact/Contact';
+import { HomePage } from './pages/HomePage';
+import { AboutPage } from './pages/AboutPage';
+import { ServicesPage } from './pages/ServicesPage';
+import { QuinkPage } from './pages/QuinkPage';
+import { TeamPage } from './pages/TeamPage';
+import { ContactPage } from './pages/ContactPage';
+import { BlogPage } from './pages/BlogPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
 
 export function App() {
   const { theme, toggleTheme } = useTheme();
@@ -17,6 +28,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <ScrollToTop />
       <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)]">
         {/* Global WebGL2 SoftAurora background: black & yellow (dark) / white & yellow (light) */}
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
@@ -42,7 +54,6 @@ export function App() {
             lightMode={!isDark}
             opacity={isDark ? 0.92 : 0.72}
           />
-          {/* Subtle readability veil keeping body text crisp at WCAG 4.5:1+ */}
           <div
             className="absolute inset-0"
             style={{
@@ -63,16 +74,16 @@ export function App() {
         <SiteDock theme={theme} onToggleTheme={toggleTheme} />
 
         <main id="main-content" className="relative z-10">
-          {/* Scoped sticky wrapper so Hero stays pinned only while About glides over it */}
-          <div className="relative">
-            <Hero theme={theme} />
-            <About theme={theme} />
-          </div>
-          <Expertise />
-          <Products theme={theme} />
-          <Process />
-          <Team theme={theme} />
-          <Contact />
+          <Routes>
+            <Route path="/" element={<HomePage theme={theme} />} />
+            <Route path="/about" element={<AboutPage theme={theme} />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/products/quink" element={<QuinkPage theme={theme} />} />
+            <Route path="/team" element={<TeamPage theme={theme} />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
         </main>
 
         <div className="relative z-10">

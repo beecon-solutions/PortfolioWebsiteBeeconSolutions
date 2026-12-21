@@ -1,6 +1,7 @@
+import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
 import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.png';
-import { COMPANY_INFO, NAV_ITEMS, SOCIAL_LINKS } from '../../data/siteData';
+import { COMPANY_INFO, SOCIAL_LINKS } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
 import { BeeconLogo } from '../BeeconLogo/BeeconLogo';
 import { SocialIcon } from '../SocialIcon/SocialIcon';
@@ -9,27 +10,23 @@ interface FooterProps {
   theme: Theme;
 }
 
-export function Footer({ theme }: FooterProps) {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
+const FOOTER_NAV = [
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Services', to: '/services' },
+  { label: 'Team', to: '/team' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'Contact', to: '/contact' },
+];
 
+export function Footer({ theme }: FooterProps) {
   return (
     <footer className="relative border-t border-white/10 bg-[#0B0B0B] text-white">
       <div className="mx-auto max-w-7xl px-5 pb-32 pt-16 sm:px-8 lg:px-10 lg:pb-32 lg:pt-20">
         <div className="grid gap-12 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-5">
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollTo('home');
-              }}
-              className="inline-block"
-              aria-label="Beecon Solutions — Return to top"
-            >
+            <Link to="/" className="inline-block" aria-label="Beecon Solutions — Home">
               <BeeconLogo
                 theme={theme}
                 variant="full"
@@ -38,7 +35,7 @@ export function Footer({ theme }: FooterProps) {
                 className="h-24 w-auto"
                 alt="Beecon Solutions logo"
               />
-            </a>
+            </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A8A8A8]">
               {COMPANY_INFO.aboutSummary}
             </p>
@@ -49,71 +46,43 @@ export function Footer({ theme }: FooterProps) {
 
           {/* Navigation Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-semibold text-white">Navigation</h3>
+            <p className="font-display text-sm font-semibold text-white">Navigation</p>
             <ul className="mt-4 space-y-3 text-sm text-[#A8A8A8]">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo(item.id);
-                    }}
-                    className="transition-colors hover:text-[#FFD629]"
-                  >
+              {FOOTER_NAV.map((item) => (
+                <li key={item.to}>
+                  <Link to={item.to} className="transition-colors hover:text-[#FFD629]">
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Projects Column */}
+          {/* Products Column */}
           <div className="lg:col-span-2">
-            <h3 className="font-display text-sm font-semibold text-white">Projects</h3>
+            <p className="font-display text-sm font-semibold text-white">Products</p>
             <ul className="mt-4 space-y-3 text-sm text-[#A8A8A8]">
               <li>
-                <a
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo('products');
-                  }}
-                  className="transition-colors hover:text-[#FFD629]"
-                >
-                  Quink — Print Automation
-                </a>
+                <Link to="/products/quink" className="transition-colors hover:text-[#FFD629]">
+                  Quink Print Automation
+                </Link>
               </li>
               <li>
-                <a
-                  href="#products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo('products');
-                  }}
-                  className="transition-colors hover:text-[#FFD629]"
-                >
-                  Upcoming Projects
-                </a>
+                <Link to="/services" className="transition-colors hover:text-[#FFD629]">
+                  Software &amp; AI Services
+                </Link>
               </li>
               <li>
-                <a
-                  href="#approach"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollTo('approach');
-                  }}
-                  className="transition-colors hover:text-[#FFD629]"
-                >
-                  How We Build
-                </a>
+                <Link to="/blog" className="transition-colors hover:text-[#FFD629]">
+                  Insights &amp; Articles
+                </Link>
               </li>
             </ul>
           </div>
 
           {/* Contact & Social Column */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-sm font-semibold text-white">Connect</h3>
+            <p className="font-display text-sm font-semibold text-white">Connect</p>
             <ul className="mt-4 space-y-3 text-sm text-[#A8A8A8]">
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#FFD629]" strokeWidth={1.8} aria-hidden="true" />

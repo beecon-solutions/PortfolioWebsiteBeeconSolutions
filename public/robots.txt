@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /staging/
 
-Sitemap: /sitemap.xml
+Sitemap: https://beeconsolns.vercel.app/sitemap.xml

@@ -1,27 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--SEO_HEAD_START-->
     <title>Beecon Solutions | Innovation. Technology. Solutions.</title>
     <meta
       name="description"
-      content="Beecon Solutions is an emerging technology venture building innovative digital products and practical technology solutions through engineering, automation, and intelligent systems."
+      content="Beecon Solutions is an emerging tech startup in Kerala, India building Quink print automation, software products, AI, automation, and UI/UX solutions."
     />
-    <meta name="theme-color" content="#0B0B0B" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://beeconsolns.vercel.app/" />
     <meta property="og:title" content="Beecon Solutions | Innovation. Technology. Solutions." />
     <meta
       property="og:description"
-      content="Building technology. Creating impact. An emerging technology venture based in Kerala, India focused on software engineering, AI, automation, and UI/UX design."
+      content="Beecon Solutions is an emerging tech startup in Kerala, India building Quink print automation, software products, AI, automation, and UI/UX solutions."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beeconsolns.vercel.app/" />
     <meta property="og:site_name" content="Beecon Solutions" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Beecon Solutions | Innovation. Technology. Solutions." />
     <meta
       name="twitter:description"
-      content="Emerging technology venture building innovative digital products and practical technology solutions."
+      content="Beecon Solutions is an emerging tech startup in Kerala, India building Quink print automation, software products, AI, automation, and UI/UX solutions."
     />
+    <!--SEO_HEAD_END-->
+    <meta name="theme-color" content="#111111" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +43,7 @@
           var theme = saved === 'light' || saved === 'dark' ? saved : (prefersDark ? 'dark' : 'light');
           document.documentElement.setAttribute('data-theme', theme);
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0B0B0B' : '#FFFFFF');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#111111' : '#F5A800');
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
@@ -46,7 +51,7 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--APP_HTML--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
