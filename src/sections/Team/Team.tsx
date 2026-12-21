@@ -59,7 +59,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
         <p className={`font-display text-xl font-bold leading-snug ${primaryText}`}>
           {member.name}
         </p>
-        <p className={`mt-1 text-sm font-medium ${isCEO ? 'text-[#0B0B0B]/80' : isDark ? 'text-[#FFD629]' : 'text-[#A66F00]'}`}>
+        <p className={`mt-1 text-sm font-medium ${isCEO ? 'text-[#0B0B0B]/85' : isDark ? 'text-[#FFD629]' : 'text-[#8A5A00]'}`}>
           {member.role}
         </p>
         <p className={`mt-4 text-xs leading-relaxed ${secondaryText}`}>
@@ -261,7 +261,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
                     ? 'text-[#0B0B0B]/85'
                     : isDark
                       ? 'text-[#FFD629]'
-                      : 'text-[#A66F00]'
+                      : 'text-[#8A5A00]'
               }`}
             >
               {member.role}
@@ -278,7 +278,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
                 onClick={(e) => e.stopPropagation()}
                 aria-label={`${member.name} on LinkedIn`}
                 title="LinkedIn"
-                className={`hex-clip inline-flex h-9 w-9 items-center justify-center transition-transform hover:scale-110 ${
+                className={`hex-clip inline-flex h-11 w-11 items-center justify-center transition-transform hover:scale-105 ${
                   isCEO
                     ? 'bg-[#0B0B0B] text-[#FFD629]'
                     : member.photo || isDark
@@ -286,13 +286,13 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
                       : 'bg-black/10 text-[#0B0B0B] hover:bg-[#FFD629]'
                 }`}
               >
-                <HugeiconsIcon icon={Linkedin01Icon} size={14} strokeWidth={2} />
+                <HugeiconsIcon icon={Linkedin01Icon} size={15} strokeWidth={2} />
               </a>
             ) : (
               <span
                 title="LinkedIn"
                 aria-label={`${member.name} LinkedIn link pending`}
-                className={`hex-clip inline-flex h-9 w-9 items-center justify-center opacity-55 ${
+                className={`hex-clip inline-flex h-11 w-11 items-center justify-center opacity-55 ${
                   isCEO
                     ? 'bg-black/15 text-[#0B0B0B]'
                     : member.photo || isDark
@@ -300,7 +300,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
                       : 'bg-black/8 text-[#0B0B0B]/70'
                 }`}
               >
-                <HugeiconsIcon icon={Linkedin01Icon} size={14} strokeWidth={1.9} />
+                <HugeiconsIcon icon={Linkedin01Icon} size={15} strokeWidth={1.9} />
               </span>
             )}
 
@@ -309,7 +309,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
               onClick={(e) => e.stopPropagation()}
               aria-label={`Email ${member.name}`}
               title={`Email ${member.name}`}
-              className={`hex-clip inline-flex h-9 w-9 items-center justify-center transition-transform hover:scale-110 ${
+              className={`hex-clip inline-flex h-11 w-11 items-center justify-center transition-transform hover:scale-105 ${
                 isCEO
                   ? 'bg-[#0B0B0B] text-[#FFD629]'
                   : member.photo || isDark
@@ -317,7 +317,7 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
                     : 'bg-black/10 text-[#0B0B0B] hover:bg-[#FFD629]'
               }`}
             >
-              <HugeiconsIcon icon={Mail01Icon} size={14} strokeWidth={2} />
+              <HugeiconsIcon icon={Mail01Icon} size={15} strokeWidth={2} />
             </a>
           </div>
         </div>

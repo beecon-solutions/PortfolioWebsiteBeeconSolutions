@@ -324,7 +324,7 @@ export function Contact() {
                           <div className="flex flex-wrap gap-2.5">
                             <a
                               href={buildMailtoUrl()}
-                              className="hex-btn-sm inline-flex items-center gap-1.5 bg-[#FFD629] px-5 py-2.5 text-xs font-semibold text-[#0B0B0B] transition-colors hover:bg-[#FFE05C]"
+                              className="hex-btn-sm inline-flex min-h-[44px] items-center gap-1.5 bg-[#FFD629] px-5 py-2.5 text-xs font-semibold text-[#0B0B0B] transition-colors hover:bg-[#FFE05C]"
                             >
                               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                               Open Email Draft
@@ -333,7 +333,7 @@ export function Contact() {
                               <button
                                 type="button"
                                 onClick={handleCopyDraft}
-                                className="hex-btn-sm inline-flex items-center gap-1.5 bg-[var(--bg-page)] px-5 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
+                                className="hex-btn-sm inline-flex min-h-[44px] items-center gap-1.5 bg-[var(--bg-page)] px-5 py-2 text-xs font-semibold text-[var(--text-primary)] transition-colors cursor-pointer"
                               >
                                 {copied ? (
                                   <>
@@ -369,7 +369,7 @@ export function Contact() {
                       </div>
                       <a
                         href={buildMailtoUrl()}
-                        className="hex-btn-sm inline-flex w-fit items-center gap-1.5 bg-[#FFD629] px-5 py-2.5 text-xs font-semibold text-[#0B0B0B]"
+                        className="hex-btn-sm inline-flex min-h-[44px] w-fit items-center gap-1.5 bg-[#FFD629] px-5 py-2.5 text-xs font-semibold text-[#0B0B0B]"
                       >
                         <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         Open Email Draft

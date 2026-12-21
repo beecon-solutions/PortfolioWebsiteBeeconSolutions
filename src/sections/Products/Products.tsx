@@ -83,7 +83,7 @@ export function Products({ theme }: ProductsProps) {
               <div>
                 <p
                   className={`text-xs font-medium ${
-                    isDark ? 'text-[#FFD629]' : 'text-[#A66F00]'
+                    isDark ? 'text-[#FFD629]' : 'text-[#8A5A00]'
                   }`}
                 >
                   {project.category}
@@ -134,7 +134,7 @@ export function Products({ theme }: ProductsProps) {
                 >
                   <Check
                     className={`h-4 w-4 shrink-0 ${
-                      isDark ? 'text-[#FFD629]' : 'text-[#B87D00]'
+                      isDark ? 'text-[#FFD629]' : 'text-[#8A5A00]'
                     }`}
                     strokeWidth={2.4}
                     aria-hidden="true"

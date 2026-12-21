@@ -25,13 +25,14 @@
 
   --text-primary: #FFFFFF;
   --text-secondary: #A8A8A8;
-  --text-tertiary: #7A7A7A;
+  --text-tertiary: #8E8E8E;
   --text-inverse: #0B0B0B;
 
   --accent: #FFD629;
   --accent-hover: #FFE05C;
   --accent-amber: #F9AC06;
   --accent-ink: #0B0B0B;
+  --focus-ring: #FFD629;
   --accent-soft: rgba(255, 214, 41, 0.12);
   --accent-border: rgba(255, 214, 41, 0.35);
 
@@ -81,8 +82,9 @@
 
   --accent: #FFD629;
   --accent-hover: #F5C911;
-  --accent-amber: #E59B00;
+  --accent-amber: #8A5A00;
   --accent-ink: #0B0B0B;
+  --focus-ring: #0B0B0B;
   --accent-soft: rgba(255, 214, 41, 0.22);
   --accent-border: rgba(229, 155, 0, 0.45);
 
@@ -148,7 +150,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 3px;
   }
 }

@@ -17,7 +17,7 @@ export function ThemeToggle({ theme, onToggle, className = '' }: ThemeToggleProp
       onClick={onToggle}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--glass-bg)] text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-amber)] cursor-pointer ${className}`}
+      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--glass-bg)] text-[var(--text-primary)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent-amber)] cursor-pointer ${className}`}
     >
       <motion.span
         key={theme}

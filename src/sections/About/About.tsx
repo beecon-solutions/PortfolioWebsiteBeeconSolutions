@@ -76,7 +76,7 @@ export function About({ theme }: AboutProps) {
                 <span className="hex-clip inline-flex h-7 w-7 shrink-0 items-center justify-center bg-[var(--accent-soft)]">
                   <ArrowRight
                     className={`h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 ${
-                      isDark ? 'text-[#FFD629]' : 'text-[#B87D00]'
+                      isDark ? 'text-[#FFD629]' : 'text-[#8A5A00]'
                     }`}
                     strokeWidth={2.2}
                     aria-hidden="true"
