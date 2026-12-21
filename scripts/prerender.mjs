@@ -107,12 +107,13 @@ function escapeAttr(val) {
     .replace(/>/g, '&gt;');
 }
 
-function buildHeadBlock(route) {
+function buildHeadBlock(route, jsonLdScript) {
   const canonical = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
   const t = escapeAttr(route.title);
   const d = escapeAttr(route.description);
   const canonicalTag =
     route.path === '/404' ? '' : `\n    <link rel="canonical" href="${canonical}" />`;
+  const jsonLdTag = jsonLdScript ? `\n    ${jsonLdScript}` : '';
 
   return [
     `<title>${t}</title>`,
@@ -125,7 +126,7 @@ function buildHeadBlock(route) {
     `    <meta property="og:site_name" content="Beecon Solutions" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${t}" />`,
-    `    <meta name="twitter:description" content="${d}" />`,
+    `    <meta name="twitter:description" content="${d}" />${jsonLdTag}`,
   ].join('\n');
 }
 
@@ -133,18 +134,22 @@ async function run() {
   const templatePath = path.join(distDir, 'index.html');
   const template = fs.readFileSync(templatePath, 'utf8');
   const entryPath = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
-  const { render } = await import(entryPath);
+  const { render, getPageJsonLd, serializeJsonLd } = await import(entryPath);
 
   for (const route of ROUTES) {
     const appHtml = render(route.path);
-    const headHtml = buildHeadBlock(route);
+    const jsonLd = getPageJsonLd(route.path);
+    const jsonLdScript = jsonLd
+      ? `<script id="beecon-jsonld" type="application/ld+json">${serializeJsonLd(jsonLd)}</script>`
+      : '';
+    const headHtml = buildHeadBlock(route, jsonLdScript);
 
     const html = template
       .replace(
         /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
-        `<!--SEO_HEAD_START-->\n    ${headHtml}\n    <!--SEO_HEAD_END-->`
+        () => `<!--SEO_HEAD_START-->\n    ${headHtml}\n    <!--SEO_HEAD_END-->`
       )
-      .replace('<!--APP_HTML-->', appHtml);
+      .replace('<!--APP_HTML-->', () => appHtml);
 
     fs.mkdirSync(path.dirname(route.outFile), { recursive: true });
     fs.writeFileSync(route.outFile, html, 'utf8');
