@@ -270,19 +270,19 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'github',
     label: 'GitHub',
-    handle: 'Add GitHub URL',
+    handle: '@beecon-solutions',
     url: 'https://github.com/beecon-solutions',
   },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'Add LinkedIn URL',
+    handle: 'beecon-solutions',
     url: 'https://www.linkedin.com/in/beecon-solutions/',
   },
   {
     id: 'instagram',
     label: 'Instagram',
-    handle: 'Add Instagram URL',
+    handle: '@beecon_solutions',
     url: 'https://www.instagram.com/beecon_solutions/',
   },
 ];

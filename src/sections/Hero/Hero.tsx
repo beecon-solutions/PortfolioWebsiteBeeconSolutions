@@ -122,62 +122,20 @@ function BeehiveBackdrop({ isDark }: { isDark: boolean }) {
   );
 }
 
-/** Shared hexagonal CTA button group */
-function HeroButtons({
-  onExplore,
-  onCollaborate,
-}: {
-  onExplore: () => void;
-  onCollaborate: () => void;
-}) {
-  return (
-    <div className="mt-8 flex w-full flex-col gap-3.5 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-      <button
-        type="button"
-        onClick={onExplore}
-        className="hex-btn group inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--accent)] px-9 py-3.5 text-sm font-semibold text-[#0B0B0B] transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:w-auto cursor-pointer"
-      >
-        Explore Our Work
-        <ArrowRight
-          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-          strokeWidth={2.2}
-          aria-hidden="true"
-        />
-      </button>
-
-      {/* Outlined hexagon button using nested clip-path for continuous 6-sided border */}
-      <div className="hex-btn group inline-flex w-full bg-[var(--border-strong)] p-[1.5px] transition-colors hover:bg-[var(--accent)] sm:w-auto">
-        <button
-          type="button"
-          onClick={onCollaborate}
-          className="hex-btn inline-flex min-h-[47px] w-full items-center justify-center gap-2 bg-[var(--bg-page)]/90 px-9 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-md transition-all active:scale-[0.98] sm:w-auto cursor-pointer"
-        >
-          Let&apos;s Collaborate
-        </button>
-      </div>
-    </div>
-  );
-}
-
+/**
+ * Single-DOM Hero (exactly one <h1> in document):
+ * - Mobile (< lg): sticky logo/honeycomb first; details curtain glides up over it on scroll.
+ * - Desktop (lg+): side-by-side 2-column Hero receding subtly as About glides up over it.
+ */
 export function Hero({ theme }: HeroProps) {
   const isDark = theme === 'dark';
   const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
 
-  // Mobile scroll-over stage ref: details curtain gradually glides over the sticky logo
-  const mobileStageRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: mobileProgress } = useScroll({
-    target: mobileStageRef,
-    offset: ['start start', 'end end'],
-  });
-  const logoScale = useTransform(mobileProgress, [0, 1], prefersReduced ? [1, 1] : [1, 0.86]);
-  const logoOpacity = useTransform(mobileProgress, [0, 0.85], prefersReduced ? [1, 1] : [1, 0.22]);
-  const logoY = useTransform(mobileProgress, [0, 1], prefersReduced ? [0, 0] : [0, -34]);
-
-  // Desktop sticky Hero recede animation as About section gradually glides up over it
   const { scrollY } = useScroll();
-  const deskScale = useTransform(scrollY, [0, 780], prefersReduced ? [1, 1] : [1, 0.93]);
-  const deskOpacity = useTransform(scrollY, [0, 720], prefersReduced ? [1, 1] : [1, 0.25]);
-  const deskY = useTransform(scrollY, [0, 780], prefersReduced ? [0, 0] : [0, -40]);
+  const heroScale = useTransform(scrollY, [0, 780], prefersReduced ? [1, 1] : [1, 0.93]);
+  const heroOpacity = useTransform(scrollY, [0, 720], prefersReduced ? [1, 1] : [1, 0.25]);
+  const heroY = useTransform(scrollY, [0, 780], prefersReduced ? [0, 0] : [0, -36]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -185,100 +143,18 @@ export function Hero({ theme }: HeroProps) {
   };
 
   return (
-    <section id="home" className="relative overflow-x-clip lg:sticky lg:top-0 lg:z-0">
-      {/* ================================================================
-          MOBILE VIEW (< lg): Sticky Logo + Beehive first, then details
-          curtain gradually glides UP OVER the logo on scroll
-          ================================================================ */}
-      <div ref={mobileStageRef} className="relative lg:hidden">
-        {/* Layer 1: Sticky Logo & Honeycomb */}
-        <div className="sticky top-0 z-0 flex min-h-[100dvh] items-center justify-center px-5 pb-16 pt-20">
-          <motion.div
-            style={{ scale: logoScale, opacity: logoOpacity, y: logoY }}
-            className="relative flex h-[340px] w-full max-w-[360px] items-center justify-center"
-          >
-            <BeehiveBackdrop isDark={isDark} />
-            <BeeconLogo
-              theme={theme}
-              variant="full"
-              fetchPriority="high"
-              className="relative z-10 h-48 w-auto drop-shadow-[0_20px_42px_rgba(0,0,0,0.32)] sm:h-56"
-              alt="Beecon Solutions official logo"
-            />
-          </motion.div>
-        </div>
-
-        {/* Layer 2: Details Curtain sliding gradually over the Logo */}
-        <div className="relative z-10 -mt-[8dvh] rounded-t-[32px] border-t border-[var(--border-hairline)] bg-[var(--bg-page)]/92 px-5 pb-20 pt-10 shadow-[0_-24px_64px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-8 sm:backdrop-blur-xl">
-          <div className="mx-auto mb-6 flex justify-center" aria-hidden="true">
-            <span className="hex-clip h-2.5 w-2.5 bg-[var(--accent)]" />
-          </div>
-
-          <h1 className="font-display text-[2.25rem] font-bold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)] sm:text-5xl">
-            Building Technology.
-            <br />
-            Creating Impact.
-          </h1>
-
-          <p className="mt-5 max-w-xl text-[0.96rem] leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-            We transform ideas into innovative digital products and practical technology solutions
-            through engineering, creativity, and intelligent systems.
-          </p>
-
-          <HeroButtons
-            onExplore={() => scrollTo('products')}
-            onCollaborate={() => scrollTo('contact')}
-          />
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-5 text-xs text-[var(--text-secondary)]">
-            <span>{COMPANY_INFO.tagline}</span>
-            <span className="hex-clip h-2 w-2 bg-[var(--accent)]" aria-hidden="true" />
-            <span>{COMPANY_INFO.location}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ================================================================
-          DESKTOP VIEW (lg+): Classic 2-column Hero (recedes subtly as
-          About section glides UP OVER it on scroll)
-          ================================================================ */}
-      <div className="hidden min-h-[100dvh] items-center lg:flex">
-        <motion.div
-          style={{ scale: deskScale, opacity: deskOpacity, y: deskY }}
-          className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-12 items-center gap-10 px-10"
-        >
-          {/* Left Copy Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="col-span-7 flex flex-col items-start"
-          >
-            <h1 className="font-display text-[4.5rem] font-bold leading-[1.03] tracking-[-0.04em] text-[var(--text-primary)]">
-              Building Technology.
-              <br />
-              Creating Impact.
-            </h1>
-
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--text-secondary)]">
-              We transform ideas into innovative digital products and practical technology solutions
-              through engineering, creativity, and intelligent systems.
-            </p>
-
-            <HeroButtons
-              onExplore={() => scrollTo('products')}
-              onCollaborate={() => scrollTo('contact')}
-            />
-
-            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--border-hairline)] pt-6 text-sm text-[var(--text-secondary)]">
-              <span>{COMPANY_INFO.tagline}</span>
-              <span className="hex-clip h-2 w-2 bg-[var(--accent)]" aria-hidden="true" />
-              <span>{COMPANY_INFO.location}</span>
-            </div>
-          </motion.div>
-
-          {/* Right: Authentic Beecon Solutions Logo framed by golden Beehive */}
-          <div className="relative col-span-5 flex min-h-[490px] items-center justify-center">
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative overflow-x-clip lg:sticky lg:top-0 lg:z-0 lg:flex lg:min-h-[100dvh] lg:items-center"
+    >
+      <motion.div
+        style={{ scale: heroScale, opacity: heroOpacity, y: heroY }}
+        className="relative z-10 mx-auto w-full max-w-7xl lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-10"
+      >
+        {/* Logo + Honeycomb Block: sticky full-screen first on mobile, right column on desktop */}
+        <div className="sticky top-0 z-0 flex min-h-[100dvh] items-center justify-center px-5 pb-16 pt-20 lg:static lg:order-2 lg:col-span-5 lg:min-h-[490px] lg:p-0">
+          <div className="relative flex h-[340px] w-full max-w-[360px] items-center justify-center lg:h-[490px] lg:max-w-none">
             <BeehiveBackdrop isDark={isDark} />
             <motion.div
               initial={{ opacity: 0, scale: 0.92, y: 14 }}
@@ -290,13 +166,68 @@ export function Hero({ theme }: HeroProps) {
                 theme={theme}
                 variant="full"
                 fetchPriority="high"
-                className="h-[18.5rem] w-auto drop-shadow-[0_20px_42px_rgba(0,0,0,0.32)]"
+                className="h-48 w-auto drop-shadow-[0_20px_42px_rgba(0,0,0,0.32)] sm:h-56 lg:h-[18.5rem]"
                 alt="Beecon Solutions official logo"
               />
             </motion.div>
           </div>
+        </div>
+
+        {/* Copy Column (Single semantic <h1>): glides over sticky logo on mobile, left column on desktop */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="relative z-10 -mt-[8dvh] flex flex-col items-start rounded-t-[32px] border-t border-[var(--border-hairline)] bg-[var(--bg-page)]/92 px-5 pb-20 pt-10 shadow-[0_-24px_64px_rgba(0,0,0,0.28)] backdrop-blur-md sm:px-8 sm:backdrop-blur-xl lg:order-1 lg:col-span-7 lg:mt-0 lg:rounded-none lg:border-t-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none"
+        >
+          <div className="mx-auto mb-6 flex justify-center lg:hidden" aria-hidden="true">
+            <span className="hex-clip h-2.5 w-2.5 bg-[var(--accent)]" />
+          </div>
+
+          <h1 className="font-display text-[2.25rem] font-bold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)] sm:text-5xl lg:text-[4.5rem] lg:leading-[1.03]">
+            Building Technology.
+            <br />
+            Creating Impact.
+          </h1>
+
+          <p className="mt-5 max-w-xl text-[0.96rem] leading-relaxed text-[var(--text-secondary)] sm:mt-6 sm:text-lg">
+            Beecon Solutions is an emerging technology startup in Kerala, India turning ideas into
+            impactful software products — including Quink, our print automation platform — through
+            engineering, automation, AI, and UI/UX design.
+          </p>
+
+          <div className="mt-8 flex w-full flex-col gap-3.5 sm:mt-9 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
+            <button
+              type="button"
+              onClick={() => scrollTo('products')}
+              className="hex-btn group inline-flex min-h-[50px] w-full items-center justify-center gap-2 bg-[var(--accent)] px-9 py-3.5 text-sm font-semibold text-[#0B0B0B] transition-all hover:bg-[var(--accent-hover)] active:scale-[0.98] sm:w-auto cursor-pointer"
+            >
+              Explore Our Work
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div className="hex-btn group inline-flex w-full bg-[var(--border-strong)] p-[1.5px] transition-colors hover:bg-[var(--accent)] sm:w-auto">
+              <button
+                type="button"
+                onClick={() => scrollTo('contact')}
+                className="hex-btn inline-flex min-h-[47px] w-full items-center justify-center gap-2 bg-[var(--bg-page)]/90 px-9 py-3 text-sm font-semibold text-[var(--text-primary)] backdrop-blur-md transition-all active:scale-[0.98] sm:w-auto cursor-pointer"
+              >
+                Let&apos;s Collaborate
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--border-hairline)] pt-5 text-xs text-[var(--text-secondary)] sm:mt-10 sm:gap-x-6 sm:pt-6 sm:text-sm">
+            <span>{COMPANY_INFO.tagline}</span>
+            <span className="hex-clip h-2 w-2 bg-[var(--accent)]" aria-hidden="true" />
+            <span>{COMPANY_INFO.location}</span>
+          </div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }

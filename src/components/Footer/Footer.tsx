@@ -45,7 +45,7 @@ export function Footer({ theme }: FooterProps) {
           </div>
 
           {/* Navigation Column */}
-          <div className="lg:col-span-2">
+          <nav aria-label="Footer navigation" className="lg:col-span-2">
             <p className="font-display text-sm font-semibold text-white">Navigation</p>
             <ul className="mt-4 space-y-3 text-sm text-[#A8A8A8]">
               {FOOTER_NAV.map((item) => (
@@ -56,10 +56,10 @@ export function Footer({ theme }: FooterProps) {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Products Column */}
-          <div className="lg:col-span-2">
+          <nav aria-label="Products and resources" className="lg:col-span-2">
             <p className="font-display text-sm font-semibold text-white">Products</p>
             <ul className="mt-4 space-y-3 text-sm text-[#A8A8A8]">
               <li>
@@ -78,7 +78,7 @@ export function Footer({ theme }: FooterProps) {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contact & Social Column */}
           <div className="lg:col-span-3">

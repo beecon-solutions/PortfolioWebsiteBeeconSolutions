@@ -78,7 +78,7 @@ export function App() {
             <Route path="/" element={<HomePage theme={theme} />} />
             <Route path="/about" element={<AboutPage theme={theme} />} />
             <Route path="/services" element={<ServicesPage />} />
-            <Route path="/products/quink" element={<QuinkPage theme={theme} />} />
+            <Route path="/products/quink" element={<QuinkPage />} />
             <Route path="/team" element={<TeamPage theme={theme} />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/blog" element={<BlogPage />} />

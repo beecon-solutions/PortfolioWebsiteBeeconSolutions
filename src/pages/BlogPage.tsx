@@ -1,24 +1,26 @@
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO/SEO';
+import { Breadcrumbs } from '../components/Breadcrumbs/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading/SectionHeading';
 
 export function BlogPage() {
   return (
-    <div className="min-h-[75dvh] px-5 pb-28 pt-28 sm:px-8 lg:px-10">
+    <div className="min-h-[75dvh] px-5 pb-28 pt-24 sm:px-8 lg:px-10">
       <SEO path="/blog" />
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl pt-6">
+        <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Blog' }]} />
         <h1 className="font-display text-4xl font-bold tracking-tight text-[var(--text-primary)] sm:text-5xl">
           Insights &amp; Blog
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)]">
-          Articles on print automation, software engineering, workflow automation, practical AI, and
-          building technology products in Kerala, India.
+          Practical writing on print automation, software engineering, workflow automation, applied
+          AI, and building a technology startup in Kerala, India.
         </p>
 
         <div className="mt-14 border-t border-[var(--border-hairline)] pt-10">
           <SectionHeading
-            title="Coming Soon"
-            description="Our first articles are being prepared. Explore Quink or our services in the meantime."
+            title="Articles Coming Soon"
+            description="Our editorial calendar is underway. In the meantime, explore Quink or reach out about a collaboration."
           />
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
@@ -33,6 +35,14 @@ export function BlogPage() {
                 className="hex-btn inline-flex min-h-[43px] items-center justify-center bg-[var(--bg-page)]/90 px-8 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
               >
                 View Services
+              </Link>
+            </div>
+            <div className="hex-btn bg-[var(--border-strong)] p-[1.5px] transition-colors hover:bg-[var(--accent)]">
+              <Link
+                to="/contact"
+                className="hex-btn inline-flex min-h-[43px] items-center justify-center bg-[var(--bg-page)]/90 px-8 py-2.5 text-sm font-semibold text-[var(--text-primary)]"
+              >
+                Contact Us
               </Link>
             </div>
           </div>

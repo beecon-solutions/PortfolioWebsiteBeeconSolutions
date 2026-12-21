@@ -56,9 +56,9 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
       </div>
 
       <div>
-        <h3 className={`font-display text-xl font-bold leading-snug ${primaryText}`}>
+        <p className={`font-display text-xl font-bold leading-snug ${primaryText}`}>
           {member.name}
-        </h3>
+        </p>
         <p className={`mt-1 text-sm font-medium ${isCEO ? 'text-[#0B0B0B]/80' : isDark ? 'text-[#FFD629]' : 'text-[#A66F00]'}`}>
           {member.role}
         </p>
