@@ -5,6 +5,7 @@ import mascotHello from '../../assets/mascot/mascot-hello.webp';
 import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.webp';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../../data/siteData';
 import { SocialIcon } from '../../components/SocialIcon/SocialIcon';
+import { trackEvent } from '../../lib/analytics';
 
 interface FormValues {
   name: string;
@@ -127,6 +128,7 @@ export function Contact() {
           throw new Error(`Server returned status ${res.status}`);
         }
         setSubmitState({ status: 'submitted' });
+        trackEvent('contact_form_submit', { mode: 'endpoint' });
         setValues(INITIAL_VALUES);
         setTouched({});
       } catch {
@@ -138,6 +140,7 @@ export function Contact() {
       return;
     }
 
+    trackEvent('contact_form_submit', { mode: 'email_draft' });
     setSubmitState({ status: 'needs-email-client' });
   };
 
@@ -457,6 +460,12 @@ export function Contact() {
                           href={social.url}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackEvent('outbound_social_click', {
+                              platform: social.id,
+                              location: 'contact',
+                            })
+                          }
                           aria-label={`Beecon Solutions on ${social.label}`}
                           className="hex-clip inline-flex h-11 w-11 items-center justify-center bg-[#FFD629] text-[#0B0B0B] transition-transform hover:scale-105 hover:bg-[#FFE05C]"
                         >

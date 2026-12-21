@@ -5,6 +5,7 @@ import { SEO } from '../components/SEO/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading/SectionHeading';
 import { QUINK_CAPABILITIES, QUINK_FAQS, QUINK_HOW_IT_WORKS } from '../data/quinkData';
+import { trackEvent } from '../lib/analytics';
 
 export function QuinkPage() {
   return (
@@ -34,6 +35,7 @@ export function QuinkPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/contact"
+                onClick={() => trackEvent('quink_cta_click', { location: 'hero' })}
                 className="hex-btn group inline-flex min-h-[48px] items-center justify-center gap-2 bg-[var(--accent)] px-8 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[var(--accent-hover)]"
               >
                 Ask About Quink
@@ -205,6 +207,7 @@ export function QuinkPage() {
 
           <Link
             to="/contact"
+            onClick={() => trackEvent('quink_cta_click', { location: 'footer_cta' })}
             className="hex-btn inline-flex min-h-[48px] shrink-0 items-center justify-center bg-[var(--accent)] px-8 py-3 text-sm font-semibold text-[#0B0B0B] transition-colors hover:bg-[var(--accent-hover)]"
           >
             Contact Beecon Solutions

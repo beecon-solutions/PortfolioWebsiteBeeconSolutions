@@ -5,6 +5,7 @@ import { COMPANY_INFO, SOCIAL_LINKS } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
 import { BeeconLogo } from '../BeeconLogo/BeeconLogo';
 import { SocialIcon } from '../SocialIcon/SocialIcon';
+import { trackEvent } from '../../lib/analytics';
 
 interface FooterProps {
   theme: Theme;
@@ -109,6 +110,12 @@ export function Footer({ theme }: FooterProps) {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('outbound_social_click', {
+                        platform: social.id,
+                        location: 'footer',
+                      })
+                    }
                     aria-label={`${COMPANY_INFO.name} on ${social.label}`}
                     className="hex-clip inline-flex h-11 w-11 items-center justify-center bg-white/10 text-white transition-all hover:bg-[#FFD629] hover:text-[#0B0B0B]"
                   >
