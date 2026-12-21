@@ -1,7 +1,14 @@
 export const SITE_URL = 'https://beeconsolns.vercel.app';
 export const SITE_NAME = 'Beecon Solutions';
+export const DEFAULT_LOCALE = 'en_IN';
 export const DEFAULT_THEME_COLOR = '#111111';
 export const BRAND_AMBER = '#F5A800';
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-default.png`;
+export const DEFAULT_OG_IMAGE_ALT = 'Beecon Solutions — Innovation. Technology. Solutions. Kerala, India.';
+export const QUINK_OG_IMAGE = `${SITE_URL}/og-quink.png`;
+export const QUINK_OG_IMAGE_ALT = 'Quink Print Automation Platform by Beecon Solutions';
+export const OG_IMAGE_WIDTH = '1200';
+export const OG_IMAGE_HEIGHT = '630';
 
 export interface RouteSeoMeta {
   path: string;
@@ -9,6 +16,8 @@ export interface RouteSeoMeta {
   description: string;
   robots?: string;
   ogType?: 'website' | 'article';
+  ogImage?: string;
+  ogImageAlt?: string;
   includeInSitemap?: boolean;
   priority?: string;
   changefreq?: 'weekly' | 'monthly' | 'yearly';
@@ -60,6 +69,8 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
       'Quink simplifies printing with online document upload, print configuration, digital payments, automated job queues, multi-printer routing, and live tracking.',
     robots: 'index, follow',
     ogType: 'website',
+    ogImage: QUINK_OG_IMAGE,
+    ogImageAlt: QUINK_OG_IMAGE_ALT,
     includeInSitemap: true,
     priority: '0.9',
     changefreq: 'weekly',

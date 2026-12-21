@@ -50,6 +50,8 @@ const ROUTES = [
     description:
       'Quink simplifies printing with online document upload, print configuration, digital payments, automated job queues, multi-printer routing, and live tracking.',
     robots: 'index, follow',
+    ogImage: `${SITE_URL}/og-quink.png`,
+    ogImageAlt: 'Quink Print Automation Platform by Beecon Solutions',
     priority: '0.9',
     changefreq: 'weekly',
     includeInSitemap: true,
@@ -111,6 +113,10 @@ function buildHeadBlock(route, jsonLdScript) {
   const canonical = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
   const t = escapeAttr(route.title);
   const d = escapeAttr(route.description);
+  const img = escapeAttr(route.ogImage ?? `${SITE_URL}/og-default.png`);
+  const imgAlt = escapeAttr(
+    route.ogImageAlt ?? 'Beecon Solutions — Innovation. Technology. Solutions. Kerala, India.'
+  );
   const canonicalTag =
     route.path === '/404' ? '' : `\n    <link rel="canonical" href="${canonical}" />`;
   const jsonLdTag = jsonLdScript ? `\n    ${jsonLdScript}` : '';
@@ -123,10 +129,17 @@ function buildHeadBlock(route, jsonLdScript) {
     `    <meta property="og:description" content="${d}" />`,
     `    <meta property="og:type" content="website" />`,
     `    <meta property="og:url" content="${canonical}" />`,
+    `    <meta property="og:image" content="${img}" />`,
+    `    <meta property="og:image:width" content="1200" />`,
+    `    <meta property="og:image:height" content="630" />`,
+    `    <meta property="og:image:alt" content="${imgAlt}" />`,
     `    <meta property="og:site_name" content="Beecon Solutions" />`,
+    `    <meta property="og:locale" content="en_IN" />`,
     `    <meta name="twitter:card" content="summary_large_image" />`,
     `    <meta name="twitter:title" content="${t}" />`,
-    `    <meta name="twitter:description" content="${d}" />${jsonLdTag}`,
+    `    <meta name="twitter:description" content="${d}" />`,
+    `    <meta name="twitter:image" content="${img}" />`,
+    `    <meta name="twitter:image:alt" content="${imgAlt}" />${jsonLdTag}`,
   ].join('\n');
 }
 
