@@ -85,7 +85,7 @@ No facts were fabricated. Provide or configure these items whenever available:
 
 | Item | Where to Update | Current State |
 | --- | --- | --- |
-| Google Search Console verification token | `index.html` (`google-site-verification`) | Configured (`vGZcGG5th...`) — click **Verify** after deploy |
+| Google Search Console verification token | `index.html` (`google-site-verification`) | Configured (`g5kTzbQIH...`, URL-prefix HTML tag) — click **Verify** after deploy |
 | Bing Webmaster Tools verification token | `index.html` (commented `msvalidate.01`) | Placeholder comment |
 | Analytics provider (`VITE_PLAUSIBLE_DOMAIN` or `VITE_GA_MEASUREMENT_ID`) | Vercel Environment Variables (`.env.example`) | Unset (0 scripts loaded) |
 | IndexNow key (optional) | Generate 32-hex key → `public/<key>.txt` + `VITE_INDEXNOW_KEY` | Not generated |
