@@ -196,12 +196,8 @@ export function QuinkPage() {
               Explore our{' '}
               <Link to="/services" className="text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4">
                 software &amp; automation services
-              </Link>
-              , browse{' '}
-              <Link to="/blog" className="text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4">
-                insights &amp; articles
-              </Link>
-              , or contact our team directly.
+              </Link>{' '}
+              or contact our team directly.
             </p>
           </div>
 

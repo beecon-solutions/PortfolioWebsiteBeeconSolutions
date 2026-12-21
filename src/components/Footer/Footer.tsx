@@ -16,7 +16,6 @@ const FOOTER_NAV = [
   { label: 'About', to: '/about' },
   { label: 'Services', to: '/services' },
   { label: 'Team', to: '/team' },
-  { label: 'Blog', to: '/blog' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -71,11 +70,6 @@ export function Footer({ theme }: FooterProps) {
               <li>
                 <Link to="/services" className="transition-colors hover:text-[#FFD629]">
                   Software &amp; AI Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/blog" className="transition-colors hover:text-[#FFD629]">
-                  Insights &amp; Articles
                 </Link>
               </li>
             </ul>

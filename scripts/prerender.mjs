@@ -80,17 +80,6 @@ const ROUTES = [
     outFile: path.join(distDir, 'contact', 'index.html'),
   },
   {
-    path: '/blog',
-    title: 'Insights & Blog | Beecon Solutions',
-    description:
-      'Practical notes on print automation, software engineering, workflow automation, AI for small teams, and building a tech startup in Kerala, India.',
-    robots: 'index, follow',
-    priority: '0.7',
-    changefreq: 'weekly',
-    includeInSitemap: true,
-    outFile: path.join(distDir, 'blog', 'index.html'),
-  },
-  {
     path: '/404',
     title: 'Page Not Found | Beecon Solutions',
     description:

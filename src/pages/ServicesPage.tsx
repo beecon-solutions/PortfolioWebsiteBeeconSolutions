@@ -21,9 +21,6 @@ export function ServicesPage() {
           <Link to="/products/quink" className="font-medium text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4">
             See Quink in Action
           </Link>
-          <Link to="/blog" className="font-medium text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4">
-            Read Insights &amp; Blog
-          </Link>
           <Link to="/contact" className="font-medium text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4">
             Start a Project Conversation
           </Link>

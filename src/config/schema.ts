@@ -49,10 +49,6 @@ const ROUTE_BREADCRUMBS: Record<string, BreadcrumbEntry[]> = {
     { name: 'Home', item: getCanonicalUrl('/') },
     { name: 'Contact', item: getCanonicalUrl('/contact') },
   ],
-  '/blog': [
-    { name: 'Home', item: getCanonicalUrl('/') },
-    { name: 'Blog', item: getCanonicalUrl('/blog') },
-  ],
 };
 
 export function buildOrganizationNode(): JsonLdNode {

@@ -1,7 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
-  Compass01Icon,
   Folder01Icon,
   Home01Icon,
   InformationCircleIcon,
@@ -145,22 +144,9 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
           theme={theme}
         />
       ),
-      label: 'Quink',
+      label: 'Projects',
       active: isRouteActive('/products/quink', 'products'),
       onClick: () => go('/products/quink', 'products'),
-    },
-    {
-      icon: (
-        <HexGlassGlyph
-          icon={Compass01Icon}
-          gradient="linear-gradient(135deg, #F59E0B, #92400E)"
-          active={isRouteActive('/blog', 'approach')}
-          theme={theme}
-        />
-      ),
-      label: 'Blog',
-      active: isRouteActive('/blog'),
-      onClick: () => go('/blog'),
     },
     {
       icon: (

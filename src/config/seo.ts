@@ -97,17 +97,6 @@ export const ROUTE_SEO: Record<string, RouteSeoMeta> = {
     priority: '0.8',
     changefreq: 'monthly',
   },
-  '/blog': {
-    path: '/blog',
-    title: 'Insights & Blog | Beecon Solutions',
-    description:
-      'Practical notes on print automation, software engineering, workflow automation, AI for small teams, and building a tech startup in Kerala, India.',
-    robots: 'index, follow',
-    ogType: 'website',
-    includeInSitemap: true,
-    priority: '0.7',
-    changefreq: 'weekly',
-  },
   '/404': {
     path: '/404',
     title: 'Page Not Found | Beecon Solutions',

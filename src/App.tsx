@@ -11,7 +11,6 @@ import { ServicesPage } from './pages/ServicesPage';
 import { QuinkPage } from './pages/QuinkPage';
 import { TeamPage } from './pages/TeamPage';
 import { ContactPage } from './pages/ContactPage';
-import { BlogPage } from './pages/BlogPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function ScrollToTop() {
@@ -81,7 +80,6 @@ export function App() {
             <Route path="/products/quink" element={<QuinkPage />} />
             <Route path="/team" element={<TeamPage theme={theme} />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route path="/blog" element={<BlogPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
