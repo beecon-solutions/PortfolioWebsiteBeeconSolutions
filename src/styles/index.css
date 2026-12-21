@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bee-black: #0B0B0B;
+  --color-bee-charcoal: #171717;
+  --color-bee-gold: #FFD629;
+  --color-bee-amber: #F9AC06;
+  --color-bee-white: #FFFFFF;
+  --color-bee-muted: #A0A0A0;
+}
+
+/* ============================================================
+   Beecon Solutions — Dual-Theme Design Token System
+   ============================================================ */
+
+:root,
+[data-theme="dark"] {
+  --bg-page: #0B0B0B;
+  --bg-surface: #141414;
+  --bg-elevated: #171717;
+  --bg-subtle: #1C1C1C;
+  --bg-inverse: #FFFFFF;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #A8A8A8;
+  --text-tertiary: #7A7A7A;
+  --text-inverse: #0B0B0B;
+
+  --accent: #FFD629;
+  --accent-hover: #FFE05C;
+  --accent-amber: #F9AC06;
+  --accent-ink: #0B0B0B;
+  --accent-soft: rgba(255, 214, 41, 0.12);
+  --accent-border: rgba(255, 214, 41, 0.35);
+
+  --border-hairline: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --glass-bg: rgba(20, 20, 20, 0.58);
+  --glass-bg-strong: rgba(16, 16, 16, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-highlight: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --nav-bg: rgba(11, 11, 11, 0.72);
+  --nav-border: rgba(255, 255, 255, 0.09);
+
+  --card-surface: rgba(23, 23, 23, 0.72);
+  --card-hover-bg: rgba(30, 30, 30, 0.85);
+
+  --input-border: rgba(255, 255, 255, 0.2);
+  --input-focus: #FFD629;
+
+  --grid-line: rgba(255, 255, 255, 0.04);
+  --ambient-glow: rgba(255, 214, 41, 0.11);
+  --ambient-glow-secondary: rgba(249, 172, 6, 0.08);
+  --backdrop-overlay: rgba(11, 11, 11, 0.52);
+
+  --particle-color: rgba(255, 214, 41, 0.72);
+  --particle-line: rgba(255, 214, 41, 0.18);
+
+  --danger: #FF6B6B;
+  --success: #4ADE80;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-page: #FFFFFF;
+  --bg-surface: #F7F7F5;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #EFEFEC;
+  --bg-inverse: #0B0B0B;
+
+  --text-primary: #0B0B0B;
+  --text-secondary: #525252;
+  --text-tertiary: #6B6B6B;
+  --text-inverse: #FFFFFF;
+
+  --accent: #FFD629;
+  --accent-hover: #F5C911;
+  --accent-amber: #E59B00;
+  --accent-ink: #0B0B0B;
+  --accent-soft: rgba(255, 214, 41, 0.22);
+  --accent-border: rgba(229, 155, 0, 0.45);
+
+  --border-hairline: rgba(11, 11, 11, 0.09);
+  --border-strong: rgba(11, 11, 11, 0.18);
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(11, 11, 11, 0.10);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 24px 60px rgba(11, 11, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-border: rgba(11, 11, 11, 0.08);
+
+  --card-surface: rgba(255, 255, 255, 0.85);
+  --card-hover-bg: #FFFFFF;
+
+  --input-border: rgba(11, 11, 11, 0.2);
+  --input-focus: #0B0B0B;
+
+  --grid-line: rgba(11, 11, 11, 0.045);
+  --ambient-glow: rgba(255, 214, 41, 0.22);
+  --ambient-glow-secondary: rgba(249, 172, 6, 0.12);
+  --backdrop-overlay: rgba(255, 255, 255, 0.35);
+
+  --particle-color: rgba(185, 128, 0, 0.55);
+  --particle-line: rgba(185, 128, 0, 0.15);
+
+  --danger: #C81E1E;
+  --success: #15803D;
+
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #0B0B0B;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Smooth glass surfaces inspired by Reference 2 */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-panel-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Subtle architectural grid texture */
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Tabular numerals for sequential process & card counters */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Beecon Solutions hexagonal honeycomb geometry */
+.hex-clip {
+  clip-path: polygon(50% 0%, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%);
+}
+
+.hex-clip-flat {
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+}
+
+/* Elongated horizontal honeycomb button clip-path */
+.hex-btn {
+  clip-path: polygon(16px 0%, calc(100% - 16px) 0%, 100% 50%, calc(100% - 16px) 100%, 16px 100%, 0% 50%);
+}
+
+.hex-btn-sm {
+  clip-path: polygon(11px 0%, calc(100% - 11px) 0%, 100% 50%, calc(100% - 11px) 100%, 11px 100%, 0% 50%);
+}
+
+/* Safe-area utility for bottom floating Dock on notched phones */
+.safe-dock-bottom {
+  bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* Hide hover-only labels on touch-only devices to prevent stuck tooltips */
+@media (hover: none) {
+  .touch-hide-label {
+    display: none !important;
+  }
+}
+
+/* Respect reduced motion preferences strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-page);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
