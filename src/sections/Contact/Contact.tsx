@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, Check, Clock, Copy, ExternalLink, Mail, MapPin, Send } from 'lucide-react';
-import mascotHello from '../../assets/mascot/mascot-hello.png';
-import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.png';
+import mascotHello from '../../assets/mascot/mascot-hello.webp';
+import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.webp';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../../data/siteData';
 import { SocialIcon } from '../../components/SocialIcon/SocialIcon';
 
@@ -309,6 +309,8 @@ export function Contact() {
                         <img
                           src={mascotThumbsUp}
                           alt="Beecon Solutions mascot giving a thumbs up"
+                          width={294}
+                          height={400}
                           loading="lazy"
                           decoding="async"
                           className="h-14 w-auto shrink-0 select-none object-contain"
@@ -387,6 +389,8 @@ export function Contact() {
                 <img
                   src={mascotHello}
                   alt="Beecon Solutions mascot waving hello"
+                  width={310}
+                  height={400}
                   loading="lazy"
                   decoding="async"
                   draggable={false}

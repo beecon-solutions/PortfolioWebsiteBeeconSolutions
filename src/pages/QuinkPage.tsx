@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown } from 'lucide-react';
-import quinkLogo from '../assets/QuinkLogo.png';
+import quinkLogo from '../assets/QuinkLogo.webp';
 import { SEO } from '../components/SEO/SEO';
 import { Breadcrumbs } from '../components/Breadcrumbs/Breadcrumbs';
 import { SectionHeading } from '../components/SectionHeading/SectionHeading';
@@ -55,7 +55,10 @@ export function QuinkPage() {
               <img
                 src={quinkLogo}
                 alt="Quink print automation platform logo"
+                width={689}
+                height={556}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className="max-h-full max-w-full object-contain"
                 draggable={false}

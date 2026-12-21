@@ -1,6 +1,6 @@
 import { ArrowRight, Check, RotateCcw } from 'lucide-react';
-import quinkLogo from '../../assets/QuinkLogo.png';
-import mascotLaptop from '../../assets/mascot/mascot-laptop.png';
+import quinkLogo from '../../assets/QuinkLogo.webp';
+import mascotLaptop from '../../assets/mascot/mascot-laptop.webp';
 import { COMING_SOON_PROJECT, PROJECTS, type ProjectItem } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
@@ -38,6 +38,8 @@ export function Products({ theme }: ProductsProps) {
 
     return {
       image: coverImage,
+      imageWidth: project.imageWidth,
+      imageHeight: project.imageHeight,
       imageFit: isContained ? 'contain' : 'cover',
       cardBg: isQuink ? '#FFFFFF' : isComingSoon ? (isDark ? '#151411' : '#FAF7EE') : '#0b0b0c',
       alt: project.imageAlt || project.name,
@@ -58,6 +60,8 @@ export function Products({ theme }: ProductsProps) {
                   <img
                     src={coverImage}
                     alt={`${project.name} logo`}
+                    width={project.imageWidth ?? 689}
+                    height={project.imageHeight ?? 556}
                     loading="lazy"
                     decoding="async"
                     className="h-full w-full object-contain"
@@ -68,6 +72,8 @@ export function Products({ theme }: ProductsProps) {
                 <img
                   src={mascotLaptop}
                   alt="Beecon Solutions mascot with laptop"
+                  width={409}
+                  height={480}
                   loading="lazy"
                   decoding="async"
                   className="h-16 w-auto shrink-0 object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.3)]"

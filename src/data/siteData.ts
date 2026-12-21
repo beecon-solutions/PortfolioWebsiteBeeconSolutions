@@ -1,9 +1,9 @@
-import quinkLogo from '../assets/QuinkLogo.png';
-import mascotLaptop from '../assets/mascot/mascot-laptop.png';
-import vaishnavPhoto from '../assets/team/vaishnav.jpeg';
-import madhavPhoto from '../assets/team/madhav.jpeg';
-import sanojPhoto from '../assets/team/sanoj.jpeg';
-import jaganPhoto from '../assets/team/jagan.jpeg';
+import quinkLogo from '../assets/QuinkLogo.webp';
+import mascotLaptop from '../assets/mascot/mascot-laptop.webp';
+import vaishnavPhoto from '../assets/team/vaishnav.webp';
+import madhavPhoto from '../assets/team/madhav.webp';
+import sanojPhoto from '../assets/team/sanoj.webp';
+import jaganPhoto from '../assets/team/jagan.webp';
 export interface NavItem {
   id: string;
   label: string;
@@ -32,6 +32,8 @@ export interface ProjectItem {
   capabilities: string[];
   image?: string; // Optional path/import to full-bleed cover image
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   isComingSoon?: boolean;
   link?: string; // Optional external/case-study URL
 }
@@ -50,6 +52,8 @@ export interface TeamMember {
   linkedInUrl: string; // Editable placeholder — empty string renders non-active placeholder state cleanly
   email?: string; // Optional individual email — defaults to COMPANY_INFO.contactEmail
   photo?: string; // Optional full-bleed portrait photo import/URL
+  photoWidth?: number;
+  photoHeight?: number;
   photoPosition?: string; // Optional CSS object-position to frame faces cleanly
 }
 
@@ -174,6 +178,8 @@ export const PROJECTS: ProjectItem[] = [
     ],
     image: quinkLogo,
     imageAlt: 'Quink official logo — Print automation platform',
+    imageWidth: 689,
+    imageHeight: 556,
   },
 ];
 
@@ -195,6 +201,8 @@ export const COMING_SOON_PROJECT: ProjectItem = {
   ],
   image: mascotLaptop,
   imageAlt: 'Beecon Solutions mascot working on a laptop — upcoming project coming soon',
+  imageWidth: 409,
+  imageHeight: 480,
   isComingSoon: true,
 };
 
@@ -232,6 +240,8 @@ export const FOUNDING_TEAM: TeamMember[] = [
     role: 'Chief Executive Officer',
     linkedInUrl: 'https://www.linkedin.com/in/sanoj-koshy-16ba16319/',
     photo: sanojPhoto,
+    photoWidth: 720,
+    photoHeight: 973,
     photoPosition: '50% 28%',
   },
   {
@@ -240,6 +250,8 @@ export const FOUNDING_TEAM: TeamMember[] = [
     role: 'Co-founder',
     linkedInUrl: 'https://www.linkedin.com/in/jagan-jp-03a38b36a/',
     photo: jaganPhoto,
+    photoWidth: 707,
+    photoHeight: 928,
     photoPosition: '50% 20%',
   },
   {
@@ -248,6 +260,8 @@ export const FOUNDING_TEAM: TeamMember[] = [
     role: 'Co-founder',
     linkedInUrl: 'https://www.linkedin.com/in/1920-vaishnav-s/',
     photo: vaishnavPhoto,
+    photoWidth: 720,
+    photoHeight: 1280,
     photoPosition: '50% 0%',
   },
   {
@@ -262,6 +276,8 @@ export const FOUNDING_TEAM: TeamMember[] = [
     role: 'Co-founder',
     linkedInUrl: 'https://www.linkedin.com/in/madhav-s-pillai/',
     photo: madhavPhoto,
+    photoWidth: 720,
+    photoHeight: 960,
     photoPosition: '50% 22%',
   },
 ];

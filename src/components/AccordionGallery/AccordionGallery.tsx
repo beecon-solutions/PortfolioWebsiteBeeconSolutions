@@ -14,6 +14,8 @@ import { gsap } from 'gsap';
 
 export interface AccordionGalleryItem {
   image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   imageFit?: 'cover' | 'contain';
   cardBg?: string;
   visual?: ReactNode;
@@ -357,6 +359,8 @@ const AccordionGallery = ({
                       <img
                         src={item.image}
                         alt={item.alt || item.label || ''}
+                        width={item.imageWidth}
+                        height={item.imageHeight}
                         loading="lazy"
                         decoding="async"
                         draggable={false}
@@ -381,6 +385,8 @@ const AccordionGallery = ({
                         <img
                           src={item.image}
                           alt={item.alt || item.label || ''}
+                          width={item.imageWidth}
+                          height={item.imageHeight}
                           loading="lazy"
                           decoding="async"
                           draggable={false}

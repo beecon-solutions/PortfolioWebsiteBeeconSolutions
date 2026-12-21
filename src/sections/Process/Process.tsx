@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import mascotFlying from '../../assets/mascot/mascot-flying.png';
+import mascotFlying from '../../assets/mascot/mascot-flying.webp';
 import { PROCESS_STEPS } from '../../data/siteData';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
 
@@ -18,6 +18,8 @@ export function Process() {
           <motion.img
             src={mascotFlying}
             alt="Beecon Solutions mascot flying"
+            width={356}
+            height={400}
             loading="lazy"
             decoding="async"
             draggable={false}

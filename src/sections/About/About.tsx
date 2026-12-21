@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import mascotIdea from '../../assets/mascot/mascot-idea.png';
+import mascotIdea from '../../assets/mascot/mascot-idea.webp';
 import { COMPANY_INFO, CORE_PRINCIPLES } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
 import { SectionHeading } from '../../components/SectionHeading/SectionHeading';
@@ -45,6 +45,8 @@ export function About({ theme }: AboutProps) {
             <motion.img
               src={mascotIdea}
               alt="Beecon Solutions mascot with a lightbulb idea"
+              width={306}
+              height={400}
               loading="lazy"
               decoding="async"
               draggable={false}

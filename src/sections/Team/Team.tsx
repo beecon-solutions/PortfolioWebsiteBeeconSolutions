@@ -181,6 +181,8 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
           <img
             src={member.photo}
             alt={member.name}
+            width={member.photoWidth ?? 720}
+            height={member.photoHeight ?? 960}
             loading="lazy"
             decoding="async"
             draggable={false}

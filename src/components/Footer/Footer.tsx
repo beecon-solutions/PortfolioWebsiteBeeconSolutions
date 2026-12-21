@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin } from 'lucide-react';
-import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.png';
+import mascotThumbsUp from '../../assets/mascot/mascot-thumbs-up.webp';
 import { COMPANY_INFO, SOCIAL_LINKS } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
 import { BeeconLogo } from '../BeeconLogo/BeeconLogo';
@@ -142,6 +142,8 @@ export function Footer({ theme }: FooterProps) {
           <img
             src={mascotThumbsUp}
             alt="Beecon Solutions mascot giving a thumbs up"
+            width={294}
+            height={400}
             loading="lazy"
             decoding="async"
             draggable={false}
