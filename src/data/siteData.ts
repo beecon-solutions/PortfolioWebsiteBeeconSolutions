@@ -276,8 +276,8 @@ export const FOUNDING_TEAM: TeamMember[] = [
     email: 'allanvarghese2004@gmail.com',
     photo: allanPhoto,
     photoWidth: 720,
-    photoHeight: 1135,
-    photoPosition: '50% 34%',
+    photoHeight: 870,
+    photoPosition: '50% 50%',
   },
   {
     name: 'Madhav S. Pillai',

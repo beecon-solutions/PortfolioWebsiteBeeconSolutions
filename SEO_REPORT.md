@@ -92,7 +92,7 @@ No facts were fabricated. Provide or configure these items whenever available:
 | Contact form backend endpoint (e.g., Formspree / API) | `COMPANY_INFO.contactEndpoint` in `src/data/siteData.ts` | Empty (falls back honestly to validated `mailto:` draft & Copy Message) |
 | Verified `foundingDate` (ISO `YYYY-MM-DD`) | `buildOrganizationNode()` in `src/config/schema.ts` | Omitted (`TODO` comment) |
 | Public business street address / phone (only if real & eligible) | `src/config/schema.ts` & `src/data/siteData.ts` | Omitted (`TODO` comment) |
-| Allan Varghese Skriah portrait photo | `src/assets/team/allan.webp` + `FOUNDING_TEAM` in `src/data/siteData.ts` | Completed (`720×1135` WebP, `84.3 kB`) |
+| Allan Varghese Skriah portrait photo | `src/assets/team/allan.webp` + `FOUNDING_TEAM` in `src/data/siteData.ts` | Completed (`720×870` WebP, `63.8 kB`) |
 | Official LinkedIn **Company Page** URL (vs `/in/beecon-solutions/`) | `SOCIAL_LINKS` in `src/data/siteData.ts` (feeds `sameAs`) | Uses current verified `/in/beecon-solutions/` |
 | Custom domain (if purchased later) | Update `SITE_URL` in `src/config/seo.ts`, `scripts/prerender.mjs`, `index.html`, and add 301 redirect from `.vercel.app` | Currently `https://beeconsolns.vercel.app` |
 
