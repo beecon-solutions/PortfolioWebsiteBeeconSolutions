@@ -4,6 +4,7 @@ import vaishnavPhoto from '../assets/team/vaishnav.webp';
 import madhavPhoto from '../assets/team/madhav.webp';
 import sanojPhoto from '../assets/team/sanoj.webp';
 import jaganPhoto from '../assets/team/jagan.webp';
+import allanPhoto from '../assets/team/allan.webp';
 export interface NavItem {
   id: string;
   label: string;
@@ -272,6 +273,11 @@ export const FOUNDING_TEAM: TeamMember[] = [
     initials: 'AV',
     role: 'Co-founder',
     linkedInUrl: 'https://www.linkedin.com/in/allanvarghese/',
+    email: 'allanvarghese2004@gmail.com',
+    photo: allanPhoto,
+    photoWidth: 720,
+    photoHeight: 1135,
+    photoPosition: '50% 34%',
   },
   {
     name: 'Madhav S. Pillai',
