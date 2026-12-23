@@ -84,8 +84,19 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
     return pathname === routePath;
   };
 
+  const scrollToTop = () => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
   const go = (routePath: string, sectionId?: string) => {
     if (pathname === '/' && sectionId) {
+      // #home uses lg:sticky inside the Hero+About wrapper, so scrollIntoView() stops
+      // at the bottom of the sticky range (near About) instead of y=0.
+      if (sectionId === 'home') {
+        scrollToTop();
+        return;
+      }
       const el = document.getElementById(sectionId);
       if (el) {
         el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -197,6 +208,9 @@ export function SiteDock({ theme, onToggleTheme }: SiteDockProps) {
       {/* Minimal floating brand corner */}
       <Link
         to="/"
+        onClick={() => {
+          if (pathname === '/') scrollToTop();
+        }}
         aria-label={`${COMPANY_INFO.name} — Back to home`}
         className="group fixed left-4 top-4 z-40 inline-flex items-center gap-2 rounded-lg p-1 transition-opacity hover:opacity-90 focus-visible:outline-offset-4 sm:left-8 sm:top-6 sm:gap-2.5"
       >
