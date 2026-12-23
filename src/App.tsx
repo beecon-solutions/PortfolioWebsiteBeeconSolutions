@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
 import SoftAurora from './components/SoftAurora/SoftAurora';
+import { ScrollProgress } from './components/ScrollProgress/ScrollProgress';
 import { SiteDock } from './components/SiteDock/SiteDock';
 import { Footer } from './components/Footer/Footer';
 import { HomePage } from './pages/HomePage';
@@ -70,6 +71,7 @@ export function App() {
           Skip to main content
         </a>
 
+        <ScrollProgress />
         <SiteDock theme={theme} onToggleTheme={toggleTheme} />
 
         <main id="main-content" className="relative z-10">

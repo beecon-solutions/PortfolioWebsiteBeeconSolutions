@@ -210,6 +210,51 @@
   bottom: max(12px, env(safe-area-inset-bottom));
 }
 
+/* Below-the-fold rendering optimization (never apply to Hero / sticky parents) */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
+/* Native CSS Scroll-Driven Animations (noth.in / olhalazarieva.com restraint)
+   Progressively enhanced: gracefully static on unsupported browsers & reduced-motion. */
+@keyframes beecon-scroll-lift {
+  from {
+    opacity: 0.4;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes beecon-scroll-draw-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal-view {
+      animation: beecon-scroll-lift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .scroll-draw-x {
+      transform-origin: left center;
+      animation: beecon-scroll-draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 34%;
+    }
+  }
+}
+
 /* Hide hover-only labels on touch-only devices to prevent stuck tooltips */
 @media (hover: none) {
   .touch-hide-label {

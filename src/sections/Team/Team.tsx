@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Linkedin01Icon, Mail01Icon } from '@hugeicons/core-free-icons';
 import { COMPANY_INFO, FOUNDING_TEAM, type TeamMember } from '../../data/siteData';
@@ -328,6 +330,20 @@ function TeamMemberCard({ member, isCEO = false, isDark, delay = 0 }: MemberCard
 
 export function Team({ theme }: TeamProps) {
   const isDark = theme === 'dark';
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start 78%', 'center 55%'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.35,
+  });
+  const stemScale = useTransform(smoothProgress, [0, 0.45], prefersReduced ? [1, 1] : [0, 1]);
+  const branchScale = useTransform(smoothProgress, [0.35, 1], prefersReduced ? [1, 1] : [0, 1]);
 
   const ceo =
     FOUNDING_TEAM.find((m) => m.role.toLowerCase().includes('executive')) ?? FOUNDING_TEAM[0];
@@ -338,8 +354,9 @@ export function Team({ theme }: TeamProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="team"
-      className="relative scroll-mt-20 py-24 sm:py-28 lg:py-32"
+      className="cv-section relative scroll-mt-20 py-24 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col items-center text-center">
@@ -363,9 +380,9 @@ export function Team({ theme }: TeamProps) {
               className="hex-clip h-3.5 w-3.5"
               style={{ backgroundColor: nodeColor }}
             />
-            <span
-              className="h-7 w-[2px] sm:h-10"
-              style={{ backgroundColor: lineColor }}
+            <motion.span
+              className="h-7 w-[2px] origin-top sm:h-10"
+              style={{ backgroundColor: lineColor, scaleY: stemScale }}
             />
           </div>
 
@@ -380,21 +397,23 @@ export function Team({ theme }: TeamProps) {
                   className="relative flex w-full flex-col items-center lg:px-3"
                 >
                   {/* Horizontal connector segment (connects dead-center across all 4 cards) */}
-                  <span
+                  <motion.span
                     aria-hidden="true"
                     className="pointer-events-none absolute top-0 hidden h-[2px] lg:block"
                     style={{
                       backgroundColor: lineColor,
                       left: isFirst ? '50%' : '0',
                       right: isLast ? '50%' : '0',
+                      scaleX: branchScale,
+                      transformOrigin: index < 2 ? 'right center' : 'left center',
                     }}
                   />
 
                   {/* Individual vertical drop branch (Desktop lg+) */}
                   <div className="hidden flex-col items-center lg:flex" aria-hidden="true">
-                    <span
-                      className="h-8 w-[2px]"
-                      style={{ backgroundColor: lineColor }}
+                    <motion.span
+                      className="h-8 w-[2px] origin-top"
+                      style={{ backgroundColor: lineColor, scaleY: branchScale }}
                     />
                     <span
                       className="hex-clip -mt-1 mb-2 h-3 w-3"

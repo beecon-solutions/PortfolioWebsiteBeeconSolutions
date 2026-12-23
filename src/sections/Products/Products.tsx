@@ -188,7 +188,7 @@ export function Products({ theme }: ProductsProps) {
   return (
     <section
       id="products"
-      className="relative scroll-mt-20 overflow-hidden py-24 sm:py-28 lg:py-32"
+      className="cv-section relative scroll-mt-20 overflow-hidden py-24 sm:py-28 lg:py-32"
     >
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -198,8 +198,8 @@ export function Products({ theme }: ProductsProps) {
           />
         </div>
 
-        {/* Full-bleed Project AccordionGallery directly on the background (no outer box frame) */}
-        <div className="mt-12">
+        {/* Full-bleed Project AccordionGallery directly on the background (CSS scroll-driven entrance) */}
+        <div className="scroll-reveal-view mt-12">
           <AccordionGallery
             items={galleryItems}
             defaultIndex={0}

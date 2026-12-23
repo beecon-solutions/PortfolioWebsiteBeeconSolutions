@@ -25,7 +25,7 @@ export function Expertise() {
   return (
     <section
       id="expertise"
-      className="relative scroll-mt-20 py-24 sm:py-28 lg:py-32"
+      className="cv-section relative scroll-mt-20 py-24 sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -47,8 +47,13 @@ export function Expertise() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative flex flex-col border-t border-[var(--border-hairline)] pt-7 transition-colors duration-300 hover:border-[var(--accent)]"
+              className="group relative flex flex-col pt-7"
             >
+              {/* Scroll-drawn architectural top rule */}
+              <div
+                aria-hidden="true"
+                className="scroll-draw-x absolute inset-x-0 top-0 h-px bg-[var(--border-hairline)] transition-colors duration-300 group-hover:bg-[var(--accent)]"
+              />
               {/* Subtle expanding gold hairline on hover */}
               <div
                 aria-hidden="true"

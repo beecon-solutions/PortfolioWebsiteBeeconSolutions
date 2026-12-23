@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import mascotIdea from '../../assets/mascot/mascot-idea.webp';
 import { COMPANY_INFO, CORE_PRINCIPLES } from '../../data/siteData';
@@ -11,9 +12,25 @@ interface AboutProps {
 
 export function About({ theme }: AboutProps) {
   const isDark = theme === 'dark';
+  const prefersReduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // Scroll-linked parallax drift on the mascot (noth.in layered depth)
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 24,
+    mass: 0.35,
+  });
+  const mascotY = useTransform(smoothProgress, [0, 1], prefersReduced ? [0, 0] : [26, -26]);
+  const mascotRotate = useTransform(smoothProgress, [0, 1], prefersReduced ? [0, 0] : [-3, 3]);
 
   return (
     <section
+      ref={sectionRef}
       id="about"
       className="relative z-20 scroll-mt-20 py-24 sm:py-28 lg:rounded-t-[40px] lg:border-t lg:border-[var(--border-hairline)] lg:bg-[var(--bg-page)]/86 lg:py-32 lg:shadow-[0_-32px_90px_rgba(0,0,0,0.28)] lg:backdrop-blur-2xl"
     >
@@ -33,7 +50,7 @@ export function About({ theme }: AboutProps) {
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
@@ -50,8 +67,7 @@ export function About({ theme }: AboutProps) {
               loading="lazy"
               decoding="async"
               draggable={false}
-              animate={{ y: [0, -7, 0] }}
-              transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ y: mascotY, rotate: mascotRotate }}
               className="h-28 w-auto shrink-0 select-none object-contain drop-shadow-[0_14px_26px_rgba(0,0,0,0.28)] sm:h-36 lg:h-40"
             />
           </motion.div>
@@ -62,12 +78,17 @@ export function About({ theme }: AboutProps) {
           {CORE_PRINCIPLES.map((principle, idx) => (
             <motion.article
               key={principle.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.48, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative flex flex-col border-t border-[var(--border-hairline)] pt-7 transition-colors duration-300 hover:border-[var(--accent)]"
+              className="group relative flex flex-col pt-7"
             >
+              {/* Scroll-drawn architectural top rule + hover accent */}
+              <div
+                aria-hidden="true"
+                className="scroll-draw-x absolute inset-x-0 top-0 h-px bg-[var(--border-hairline)] transition-colors duration-300 group-hover:bg-[var(--accent)]"
+              />
               <div
                 aria-hidden="true"
                 className="absolute inset-x-0 -top-px h-[2px] origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"

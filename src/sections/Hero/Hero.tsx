@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/siteData';
 import type { Theme } from '../../hooks/useTheme';
@@ -31,9 +31,15 @@ export function Hero({ theme }: HeroProps) {
   }, []);
 
   const { scrollY } = useScroll();
-  const heroScale = useTransform(scrollY, [0, 780], prefersReduced ? [1, 1] : [1, 0.93]);
-  const heroOpacity = useTransform(scrollY, [0, 720], prefersReduced ? [1, 1] : [1, 0.25]);
-  const heroY = useTransform(scrollY, [0, 780], prefersReduced ? [0, 0] : [0, -36]);
+  // Silky spring-smoothed scroll-linked recede (Olha / Nothing editorial depth)
+  const smoothScrollY = useSpring(scrollY, {
+    stiffness: 160,
+    damping: 26,
+    mass: 0.4,
+  });
+  const heroScale = useTransform(smoothScrollY, [0, 780], prefersReduced ? [1, 1] : [1, 0.93]);
+  const heroOpacity = useTransform(smoothScrollY, [0, 720], prefersReduced ? [1, 1] : [1, 0.25]);
+  const heroY = useTransform(smoothScrollY, [0, 780], prefersReduced ? [0, 0] : [0, -38]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -107,9 +113,26 @@ export function Hero({ theme }: HeroProps) {
           </div>
 
           <h1 className="font-display text-[2.25rem] font-bold leading-[1.06] tracking-[-0.04em] text-[var(--text-primary)] sm:text-5xl lg:text-[4.5rem] lg:leading-[1.03]">
-            Building Technology.
-            <br />
-            Creating Impact.
+            <span className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                initial={prefersReduced ? false : { y: '108%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.72, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+                className="block"
+              >
+                Small Leap.
+              </motion.span>
+            </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <motion.span
+                initial={prefersReduced ? false : { y: '108%' }}
+                animate={{ y: '0%' }}
+                transition={{ duration: 0.72, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="block"
+              >
+                Big Impact.
+              </motion.span>
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-[0.96rem] leading-relaxed text-[var(--text-secondary)] sm:mt-6 sm:text-lg">

@@ -10,7 +10,7 @@ export function Contact() {
     <section
       id="contact"
       aria-label="Contact information"
-      className="relative scroll-mt-20 py-20 sm:py-24 lg:py-28"
+      className="cv-section relative scroll-mt-20 py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <motion.div
@@ -18,7 +18,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto w-full max-w-lg"
+          className="scroll-reveal-view mx-auto w-full max-w-lg"
         >
           {/* Friendly MascotHello waving right atop the Info card */}
           <div className="pointer-events-none relative z-20 -mb-5 flex justify-end pr-4 sm:pr-6">
